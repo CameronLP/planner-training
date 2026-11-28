@@ -1,6 +1,6 @@
-# Uno planner training kit
+# Planner training kit
 
-Trains the planner for Uno Launcher's assistant: a LoRA adapter on **Qwen3.8-4B-Distill** (and one on **Qwen3.8-2B-Distill**) that turns
+Trains the planner for planner assistant: a LoRA adapter on **Qwen3.8-4B-Distill** (and one on **Qwen3.8-2B-Distill**) that turns
 "wake me 30 minutes before my first meeting" into a plan the launcher can run. Everything needed is in this repository: the data, the
 code, and the checks. Nothing is sent anywhere; the only download is the base model from Hugging Face.
 
