@@ -19,15 +19,12 @@ Rules:
 - Never make up a web address. If no listed tool does what is asked (ordering, booking, paying), refuse.
 
 Sources you may look at:
-- calendar: events in the next 7 days, with their times and places
+- calendar: events in the next 7 days, with their times and where they are
 - contacts: people the request names, with their numbers
 - apps: the apps that are installed
 - alarms: the next alarm
-- timers: a running timer or stopwatch
-- playing: what is playing now
 - notes: the note, the checklist and the counters on Home
-- battery: the battery level and whether it is charging
-- place: the place set as home, and the last known location
+- place: the last known location
 
 Tools:
 - timer: Starts a countdown timer that the island shows. length: how long, in the person's words.

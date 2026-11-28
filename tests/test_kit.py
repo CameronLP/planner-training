@@ -14,9 +14,11 @@ class Data(unittest.TestCase):
     def test_every_row_names_tools_the_parts_know_and_no_split_shares_a_request(self):
         parts = common.Parts()
         seen = {}
-        for split in ("train", "dev", "test"):
+        for split in ("train", "dev", "test", "regression"):
             rows = common.read_jsonl(os.path.join(common.DATA, f"{split}.jsonl"))
             for row in rows:
+                # Every expected reply must score as right against itself: a row the scorer cannot read can never be passed.
+                self.assertTrue(common.score_row(row["completion"], row["completion"])[0], row["completion"])
                 for tool in row["tools"]:
                     self.assertIn(tool, parts.p["toolBlocks"])
                 self.assertNotEqual(common.kind(row["completion"])[0], "invalid", row["completion"])

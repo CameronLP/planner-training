@@ -1,7 +1,7 @@
 # The planner's contract, version 2
 
 What the planner is trained to read and to write. The launcher sends exactly this; a model trained on it is only right while it does.
-Contract hash `3ddf06ce285ee7a7` (the whole list of 32 tools), from launcher commit `a67309a8ddcc` (branch `planner-protocol-v2` of UnoLauncher).
+Contract hash `81b67dca241ba53c` (the whole list of 32 tools), from launcher commit `828f78cae574` (branch `planner-protocol-v2` of UnoLauncher).
 
 ## What the model is given
 
@@ -54,15 +54,12 @@ Rules:
 - Never make up a web address. If no listed tool does what is asked (ordering, booking, paying), refuse.
 
 Sources you may look at:
-- calendar: events in the next 7 days, with their times and places
+- calendar: events in the next 7 days, with their times and where they are
 - contacts: people the request names, with their numbers
 - apps: the apps that are installed
 - alarms: the next alarm
-- timers: a running timer or stopwatch
-- playing: what is playing now
 - notes: the note, the checklist and the counters on Home
-- battery: the battery level and whether it is charging
-- place: the place set as home, and the last known location
+- place: the last known location
 
 Tools:
 ```
@@ -94,12 +91,18 @@ On the phone the reply is held to a grammar generated from the same tool list (`
 
 Each is the same request sent again with lines added after it, inside the same `Request:`.
 
-**After a look**, what was found, a line a source:
+**After a look**, what was found, a line a source, in the words the phone's own formatter writes:
 
 ```
-Request: make a note of this song
+Request: give mateo a ring
 Found:
-- playing: "Blue in Green" by Miles Davis
+- contacts: Mateo (555 0144)
+```
+
+```
+Request: tell Dana what time my dentist starts
+Found:
+- calendar: Calendar (next 7 days):; Sat 28 Nov 2:00 PM: Dentist (at the Northside Clinic); Thu 3 Dec 10:00 AM: Offsite
 ```
 
 The model then plans, asks or refuses. It may not look again. A source with nothing says `nothing`.
@@ -147,8 +150,8 @@ Answer: thursday at noon
 | `made-up-tool` | Tools that exist only in the data (a thermostat, a garage door, …), so that the list is read. |
 | `unseen-tool`, `unseen-tool-absent` | **Test only.** Made-up tools that are in no training row. |
 | `tool-absent` | A request whose tool was taken out of the list: refused. |
-| `look`, `found`, `found-ask`, `found-nothing` | Asking for a fact; planning from it; asking when it does not say enough; saying so when there is nothing. |
-| `fact-given` | The same requests with the fact already in front of the model: no look. |
+| `look`, `found`, `found-ask`, `found-nothing` | Asking for a fact the request's words did not bring; planning from it; asking when it does not say enough (or names two people); saying so when there is nothing. |
+| `fact-given`, `fact-ask`, `fact-missing` | A fact that came with the request: used with no look; asked about when it does not say enough (an event with no place); and said to be missing when the phone has nothing (nothing playing, an empty calendar). |
 | `event-time` | A time given by the calendar, copied as said. |
 | `failed` | Planning again after a step failed. |
 | `retry` | Answering again after a reply that broke a rule. |
@@ -159,17 +162,16 @@ Answer: thursday at noon
 
 ## Sources the model may look at
 
-- `calendar`: events in the next 7 days, with their times and places
+- `calendar`: events in the next 7 days, with their times and where they are
 - `contacts`: people the request names, with their numbers
 - `apps`: the apps that are installed
 - `alarms`: the next alarm
-- `timers`: a running timer or stopwatch
-- `playing`: what is playing now
 - `notes`: the note, the checklist and the counters on Home
-- `battery`: the battery level and whether it is charging
-- `place`: the place set as home, and the last known location
+- `place`: the last known location
 
 Each is something the phone itself holds. Nothing written by other people (a notification's words, a web page) can be asked for.
+
+What the phone always sends when there is something to say is not on the list, because there is never more to find: what is playing, a running timer, the battery, the date. And a fact the request's own words point at (the calendar for "my next meeting") is sent with the request, in `<context>`. So the model looks only for what the words did not bring: an event called by its own name, a person the launcher's own lookup missed.
 
 ## The tools
 

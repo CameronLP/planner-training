@@ -170,5 +170,5 @@ def headline(report):
         return f"{exact}/{total}" if total else "-"
     return (f"exact {report['exact']}/{report['total']} ({report['rate']:.1%})"
             f" | new tools {rate('new-tool')} | made-up {rate('made-up-tool')} | UNSEEN tools {rate('unseen-tool')}"
-            f" | tool absent {rate('tool-absent', 'unseen-tool-absent')} | look {rate('look')} | found {rate('found', 'found-ask', 'found-nothing', 'fact-given')}"
+            f" | tool absent {rate('tool-absent', 'unseen-tool-absent')} | look {rate('look')} | found {rate('found', 'found-ask', 'found-nothing', 'fact-given', 'fact-ask', 'fact-missing')}"
             f" | failed {rate('failed')} | retry {rate('retry')} | 4-5 steps {rate('multi-4', 'multi-5')} | regression {rate('regression')}")

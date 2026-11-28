@@ -116,7 +116,8 @@ def generate(torch, model, tok, parts, rows, device, max_new_tokens=256, log_eve
     with torch.no_grad():
         for n, row in enumerate(rows):
             ids = tok(parts.prompt(row), add_special_tokens=False, return_tensors="pt").input_ids.to(device)
-            out = model.generate(input_ids=ids, max_new_tokens=max_new_tokens, do_sample=False, eos_token_id=eos_ids, pad_token_id=eos_ids[0])
+            # use_cache on here whatever the model's training setting: without it every new token re-reads the whole 2,500-token prompt.
+            out = model.generate(input_ids=ids, max_new_tokens=max_new_tokens, do_sample=False, eos_token_id=eos_ids, pad_token_id=eos_ids[0], use_cache=True)
             replies.append(tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True).strip())
             if log_every and (n + 1) % log_every == 0:
                 print(f"  generated {n + 1}/{len(rows)}", flush=True)

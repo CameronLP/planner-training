@@ -37,7 +37,7 @@ clarify ::= "{\"clarify\":" "\"" text "\"" "}"
 refuse ::= "{\"refuse\":" "\"" text "\"" "}"
 search ::= "{\"search\":" "\"" text "\"" "}"
 look ::= "{\"look\":[" source ("," source)? "]}"
-source ::= "\"calendar\"" | "\"contacts\"" | "\"apps\"" | "\"alarms\"" | "\"timers\"" | "\"playing\"" | "\"notes\"" | "\"battery\"" | "\"place\""
+source ::= "\"calendar\"" | "\"contacts\"" | "\"apps\"" | "\"alarms\"" | "\"notes\"" | "\"place\""
 digits ::= [0-9] [0-9]? [0-9]? [0-9]? [0-9]? [0-9]?
 bool ::= "true" | "false"
 text ::= [a-zA-Z0-9 .,:;/?_=&%+#'@!()*$-]{0,400}
