@@ -1,0 +1,8 @@
+out/
+vendor/
+models/
+__pycache__/
+*.pyc
+.venv/
+data/train-aug.jsonl
+.DS_Store

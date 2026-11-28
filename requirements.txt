@@ -1,0 +1,12 @@
+# The versions the v4 planner was trained and exported with (Nov 2026). Newer ones will probably work; these are known to.
+# Install the torch build that matches your GPU first (https://pytorch.org/get-started/locally/), then: pip install -r requirements.txt
+torch>=2.11
+transformers>=5.23,<6
+peft>=0.21,<0.22
+accelerate>=1.2
+safetensors>=0.4
+huggingface_hub>=0.27
+numpy
+sentencepiece
+protobuf
+gguf>=0.17

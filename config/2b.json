@@ -1,0 +1,20 @@
+{
+  "name": "2b",
+  "base_model": "empero-ai/Qwen3.8-2B-Distill",
+  "revision": "e37a2dc4acc68ad75a91e07e63168cb04cc06345",
+  "base_gguf_name": "Qwen3.8-2B-Distill-Q4_K_M.gguf",
+  "adapter_name": "uno-planner-v2-2b.lora.gguf",
+  "merged_name": "uno-planner-v2-2b-merged-Q4_K_M.gguf",
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "learning_rate": 1.5e-4,
+  "epochs": 3,
+  "warmup_fraction": 0.03,
+  "batch_tokens": 32000,
+  "grad_accum": 2,
+  "max_len": 3072,
+  "eval_every_updates": 400,
+  "eval_rows": 240,
+  "seed": 20261128
+}

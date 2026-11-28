@@ -1,0 +1,342 @@
+{
+ "toolBlocks": {
+  "play": "- play: Asks the music app to play something by name: a song, an artist, an album, a playlist, a podcast or a station.\n  for: \"play Blue in Green\"; \"put on some Miles Davis\"; \"play my running playlist\"\n  params: what(text)",
+  "parking": "- parking: Remembers where the car is parked. spot: the level, row or street.\n  for: \"i parked on level 3\"\n  params: spot(text)",
+  "tv": "- tv: Controls the television. action: on, off, mute.\n  for: \"turn the tv on\"; \"mute the telly\"\n  params: action(on|off|mute)",
+  "hotspot_share": "- hotspot_share: Shares the phone's connection with a device by name.\n  for: \"share my internet with the laptop\"\n  params: device(text)",
+  "focus": "- focus: Turns Focus (Do Not Disturb) on or off; it hides the apps the person picked.\n  for: \"turn on do not disturb\"; \"focus mode off\"; \"silence my phone\"\n  params: on(true|false)",
+  "open_url": "- open_url: Opens a web address in the browser.\n  for: \"open example.com\"; \"go to wikipedia.org\"\n  params: url(text)",
+  "fan": "- fan: Sets the ceiling fan speed.\n  for: \"fan on low\"; \"turn the fan off\"\n  params: speed(off|low|medium|high)",
+  "translate_screen": "- translate_screen: Translates the words on screen into a language.\n  for: \"translate this into French\"\n  params: language(text)",
+  "ev_charge": "- ev_charge: Sets the car's charge limit. percent: how full to charge.\n  for: \"charge the car to 80 percent\"\n  params: percent(whole number 50..100)",
+  "thermostat": "- thermostat: Sets the home thermostat. degrees: the temperature to hold.\n  for: \"set the heating to 21\"; \"make it 19 degrees at home\"\n  params: degrees(whole number 10..30)",
+  "doorbell": "- doorbell: Shows the doorbell camera, or answers it.\n  for: \"who is at the door\"; \"answer the doorbell\"\n  params: action(show|answer)",
+  "app_info": "- app_info: Opens an app's page in Android settings, where it can be uninstalled and its notifications and permissions changed.\n  for: \"uninstall Maps\"; \"app info for Signal\"; \"turn off notifications for Photos\"\n  params: app(text)",
+  "settings_panel": "- settings_panel: Opens an Android settings page, for a switch an app cannot flip itself: wifi, bluetooth, nfc, airplane, mobile_data, hotspot, location, display, sound, battery, storage, apps, notifications, security, accessibility, date, vpn.\n  for: \"wifi settings\"; \"turn bluetooth off\"; \"turn on my hotspot\"; \"switch location off\"\n  params: panel(wifi|bluetooth|nfc|airplane|mobile_data|hotspot|location|display|sound|battery|storage|apps|notifications|security|accessibility|date|vpn)",
+  "reply": "- reply: Replies to a message that is waiting as a notification. to: the sender's name or the app, or \"that\" for the newest message. text: the exact words to send.\n  for: \"reply to Dana saying running late\"; \"answer that with thanks\"; \"tell Jo back that I got it\"\n  params: to(text), text(text)",
+  "speaker_group": "- speaker_group: Plays the current audio on a group of speakers.\n  for: \"play this downstairs\"\n  params: group(text)",
+  "pool": "- pool: Sets the pool heater. degrees: the water temperature.\n  for: \"heat the pool to 28\"\n  params: degrees(whole number 15..35)",
+  "calendar_open": "- calendar_open: Opens the calendar at a day. day: today, tomorrow, a weekday or a date, in the person's words.\n  for: \"show my calendar\"; \"open the calendar for friday\"; \"what does tomorrow look like in my calendar\"\n  params: day(text, optional)",
+  "uno_style": "- uno_style: Sets Uno's Style. level: calm, balanced or expressive.\n  for: \"use the expressive style\"; \"set the style to calm\"\n  params: level(text)",
+  "expense": "- expense: Logs an expense. amount: how much. what: what it was for.\n  for: \"log 12.50 for lunch\"\n  params: amount(text), what(text)",
+  "water": "- water: Logs a drink of water. glasses: how many.\n  for: \"log two glasses of water\"\n  params: glasses(whole number 1..12)",
+  "volume": "- volume: Changes the media volume. level: up, down, mute, max, or a percentage the person said.\n  for: \"turn it up\"; \"volume down\"; \"mute the music\"; \"volume to 40 percent\"\n  params: level(text)",
+  "web_search": "- web_search: Hands a query to the browser's own search.\n  for: \"search for train times to York\"; \"look online for a banana bread recipe\"\n  params: query(text)",
+  "directions": "- directions: Opens the maps app at a place the person named.\n  for: \"directions to the airport\"; \"navigate to 12 Mill Lane\"; \"how do I get to Central Station\"\n  params: place(text)",
+  "plug": "- plug: Switches a smart plug by its name.\n  for: \"turn on the lamp plug\"\n  params: name(text), on(true|false)",
+  "door_lock": "- door_lock: Locks or unlocks the front door.\n  for: \"lock the front door\"; \"unlock the door\"\n  params: locked(true|false)",
+  "device": "- device: Does what a button or gesture does. action: screenshot, lock, notifications (opens the shade), quick_settings or recents.\n  for: \"take a screenshot\"; \"lock the phone\"; \"show my notifications\"\n  params: action(screenshot|lock|notifications|quick_settings|recents)",
+  "meter_reading": "- meter_reading: Sends a meter reading to the energy company. reading: the number on the meter.\n  for: \"submit a meter reading of 40213\"\n  params: reading(text)",
+  "note": "- note: Saves a note to the Note widget on Home.\n  for: \"remember that the door code is 4411\"; \"note to self call the vet\"; \"write down milk and eggs\"\n  params: text(text)",
+  "calendar_event": "- calendar_event: Opens a calendar event, prefilled. start: when it begins, in the person's words. length: how long it lasts, if they said.\n  for: \"haircut in 2 hours for 45 minutes\"; \"meeting with Sam tomorrow at 3pm\"; \"add lunch to my calendar friday at noon for an hour\"\n  params: title(text), start(text), length(text, optional)",
+  "checklist_add": "- checklist_add: Adds one item to the Checklist widget on Home (a shopping or to-do list).\n  for: \"add milk to my list\"; \"put call the vet on my to-do list\"; \"add batteries to the shopping list\"\n  params: item(text)",
+  "scan": "- scan: Scans a document with the camera and saves it. name: what to call it.\n  for: \"scan this receipt\"\n  params: name(text)",
+  "scale": "- scale: Logs a weight to the health record. kilograms: the weight.\n  for: \"log my weight as 72\"\n  params: kilograms(whole number 20..250)",
+  "media": "- media: Controls what is playing: play, pause, next track, previous track.\n  for: \"pause the music\"; \"skip this song\"; \"play\"; \"go back a track\"\n  params: action(play|pause|next|previous)",
+  "garage_door": "- garage_door: Opens or closes the garage door.\n  for: \"open the garage\"; \"shut the garage door\"\n  params: action(open|close)",
+  "timer": "- timer: Starts a countdown timer that the island shows. length: how long, in the person's words.\n  for: \"count down 15 minutes\"; \"egg timer 7 minutes\"; \"set a timer for an hour and a half\"\n  params: length(text), label(text, optional)",
+  "vacuum": "- vacuum: Controls the robot vacuum.\n  for: \"start the vacuum\"; \"send the robot home\"\n  params: action(start|stop|dock)",
+  "car": "- car: Does something to the car remotely. action: lock, unlock, warm, honk.\n  for: \"lock the car\"; \"warm up the car\"\n  params: action(lock|unlock|warm|honk)",
+  "alarms_show": "- alarms_show: Shows the alarms that are set, in the clock app, to change one or switch it off.\n  for: \"show my alarms\"; \"turn off my alarm\"; \"cancel the 7am alarm\"",
+  "alarm": "- alarm: Sets an alarm. when: a clock time or how long from now, in the person's words.\n  for: \"alarm for 7:15\"; \"wake me up in 45 minutes\"; \"set an alarm for half past six\"\n  params: when(text)",
+  "open_app": "- open_app: Opens an installed app by its name.\n  for: \"launch maps\"; \"open the calculator\"\n  params: app(text)",
+  "camera": "- camera: Opens the camera. mode: photo, selfie or video.\n  for: \"take a picture\"; \"selfie\"; \"record a video\"\n  params: mode(photo|selfie|video)",
+  "sprinkler": "- sprinkler: Runs the garden sprinkler. minutes: how long to water.\n  for: \"water the garden for 10 minutes\"\n  params: minutes(whole number 1..60)",
+  "email": "- email: Opens a new email as a draft, not sent. to: an email address. subject and body: the words given, if any.\n  for: \"email sam@example.com\"; \"write an email to jo@example.org saying the report is attached\"; \"email ana@example.com about friday\"\n  params: to(text), subject(text, optional), body(text, optional)",
+  "ringer": "- ringer: Sets how the phone rings for calls and notifications. mode: ring, vibrate or silent.\n  for: \"put my phone on vibrate\"; \"ringer on\"; \"silent mode\"\n  params: mode(ring|vibrate|silent)",
+  "lights": "- lights: Switches the lights in a room. room: which room. on: true or false.\n  for: \"kitchen lights on\"; \"turn off the bedroom lights\"\n  params: room(text), on(true|false)",
+  "dial": "- dial: Opens the dialer with a number typed in. It does not place the call.\n  for: \"phone 555 0142\"; \"ring 020 7946 0000\"\n  params: number(text)",
+  "blinds": "- blinds: Raises or lowers the blinds in a room.\n  for: \"blinds down in the bedroom\"\n  params: room(text), position(up|down|half)",
+  "reminder": "- reminder: Sets a named alarm as a reminder. what: what it is about. when: a clock time today, or how long from now.\n  for: \"remind me to call Sam at 5\"; \"remind me in 20 minutes to take the bread out\"\n  params: what(text), when(text)",
+  "oven": "- oven: Preheats the oven. degrees: the temperature.\n  for: \"preheat the oven to 180\"\n  params: degrees(whole number 50..250)",
+  "ticket": "- ticket: Shows a saved ticket or pass by name.\n  for: \"show my train ticket\"\n  params: name(text)",
+  "torch": "- torch: Turns the flashlight on or off.\n  for: \"flashlight\"; \"switch the torch on\"; \"torch off\"\n  params: on(true|false)",
+  "message": "- message: Opens the messages app at a phone number, with the words typed in if any were given. It does not send anything.\n  for: \"send a text to 555 0142\"; \"sms 555 0177 saying on my way\"; \"message 020 7946 0000\"\n  params: number(text), text(text, optional)",
+  "aquarium": "- aquarium: Feeds the fish or switches the tank light. action: feed, light_on, light_off.\n  for: \"feed the fish\"\n  params: action(feed|light_on|light_off)",
+  "bin_day": "- bin_day: Sets a reminder for which bin goes out. bin: general, recycling, garden.\n  for: \"it's recycling this week\"\n  params: bin(general|recycling|garden)",
+  "print": "- print: Prints a named document on the home printer.\n  for: \"print my boarding pass\"\n  params: document(text)",
+  "air_purifier": "- air_purifier: Sets the air purifier. mode: off, auto, sleep, turbo.\n  for: \"purifier on auto\"\n  params: mode(off|auto|sleep|turbo)",
+  "brightness": "- brightness: Changes the screen brightness. level: up, down, max, min, or a percentage the person said.\n  for: \"make the screen brighter\"; \"dim the screen\"; \"brightness to 30 percent\"\n  params: level(text)",
+  "timer_cancel": "- timer_cancel: Cancels the running countdown timer.\n  for: \"cancel the timer\"; \"stop the countdown\"; \"I don't need the timer any more\"",
+  "workout": "- workout: Starts tracking a workout. kind: run, walk, ride, swim.\n  for: \"start a run\"; \"track my bike ride\"\n  params: kind(run|walk|ride|swim)",
+  "contact_add": "- contact_add: Opens a new contact, filled in and not saved. name: who. number: their phone number.\n  for: \"save 555 0142 as Sam\"; \"add Dana to my contacts, 555 0177\"; \"new contact Jo 020 7946 0000\"\n  params: name(text), number(text)",
+  "coffee": "- coffee: Starts the coffee machine. size: the cup size.\n  for: \"make me a coffee\"; \"brew a large coffee\"\n  params: size(small|large)",
+  "uno_settings": "- uno_settings: Opens Uno's settings. page: all or keyboard.\n  for: \"open uno settings\"; \"open the launcher's keyboard settings\"\n  params: page(text)",
+  "pet_door": "- pet_door: Locks or unlocks the cat flap.\n  for: \"lock the cat flap\"\n  params: locked(true|false)",
+  "stopwatch": "- stopwatch: Starts, stops or resets the island's stopwatch.\n  for: \"time my run\"; \"stopwatch\"; \"pause the stopwatch\"; \"reset the stopwatch\"; \"how long does this lap take\"\n  params: action(start|stop|reset)"
+ },
+ "systemHead": "<|im_start|>system\nYou are the planner for Uno, a phone assistant. Turn what the person asks into the JSON described below. Use only the tools listed. Prefer the fewest steps. If a detail is missing (which person, which time), ask a question instead of guessing. If it cannot be done with these tools, refuse in one sentence and say what is missing. Reply with JSON only.\n\nYou plan tasks for a phone. Reply with JSON only, no prose.\nTo act: {\"steps\":[{\"tool\":\"<name>\",\"params\":{\"<param>\":\"<value>\"}}]}\nEvery parameter must be present; give an unused optional one as an empty string.\nIf you must ask the person something first: {\"clarify\":\"<question>\"}\nIf it cannot be done: {\"refuse\":\"<one sentence saying what is missing>\"}\nIf it is a question you cannot answer from the phone, or a web search would help: {\"search\":\"<what to search for, in the person's words>\"}\nIf you need a fact from the phone that you were not given: {\"look\":[\"<source>\"]}. You will be asked again with what was found.\nRules:\n- Use only the steps the request asks for, 5 at most. Most requests are one step.\n- Never invent a detail. If a time, a length, a number or a name is missing, ask with clarify.\n- Copy times and lengths as the person said them (\"an hour and a half\", \"tomorrow 3pm\"). Do not convert or calculate.\n- A value may be copied from the facts you were given (context, known, Found) when the request points at it (\"this song\", \"my next meeting\").\n- Look only for a fact the request needs and you were not given, at most once. After Found, plan, ask or refuse; never look again.\n- After Failed, do not repeat the step that failed: plan another way, ask, or refuse and say why.\n- Use only the tools listed here. The list changes from phone to phone; a tool that is not listed does not exist.\n- Never make up a web address. If no listed tool does what is asked (ordering, booking, paying), refuse.\n\nSources you may look at:\n- calendar: events in the next 7 days, with their times and places\n- contacts: people the request names, with their numbers\n- apps: the apps that are installed\n- alarms: the next alarm\n- timers: a running timer or stopwatch\n- playing: what is playing now\n- notes: the note, the checklist and the counters on Home\n- battery: the battery level and whether it is charging\n- place: the place set as home, and the last known location\n\nTools:\n",
+ "grammarAfter": [
+  "clarify ::= \"{\\\"clarify\\\":\" \"\\\"\" text \"\\\"\" \"}\"",
+  "refuse ::= \"{\\\"refuse\\\":\" \"\\\"\" text \"\\\"\" \"}\"",
+  "search ::= \"{\\\"search\\\":\" \"\\\"\" text \"\\\"\" \"}\"",
+  "look ::= \"{\\\"look\\\":[\" source (\",\" source)? \"]}\"",
+  "source ::= \"\\\"calendar\\\"\" | \"\\\"contacts\\\"\" | \"\\\"apps\\\"\" | \"\\\"alarms\\\"\" | \"\\\"timers\\\"\" | \"\\\"playing\\\"\" | \"\\\"notes\\\"\" | \"\\\"battery\\\"\" | \"\\\"place\\\"\"",
+  "digits ::= [0-9] [0-9]? [0-9]? [0-9]? [0-9]? [0-9]?",
+  "bool ::= \"true\" | \"false\"",
+  "text ::= [a-zA-Z0-9 .,:;/?_=&%+#'@!()*$-]{0,400}"
+ ],
+ "grammarRules": {
+  "play": {
+   "line": "play-step ::= \"{\\\"tool\\\":\\\"play\\\",\\\"params\\\":{\" \"\\\"what\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "play-step"
+  },
+  "parking": {
+   "line": "parking-step ::= \"{\\\"tool\\\":\\\"parking\\\",\\\"params\\\":{\" \"\\\"spot\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "parking-step"
+  },
+  "tv": {
+   "line": "tv-step ::= \"{\\\"tool\\\":\\\"tv\\\",\\\"params\\\":{\" \"\\\"action\\\":\" ( \"\\\"on\\\"\" | \"\\\"off\\\"\" | \"\\\"mute\\\"\" ) \"}}\"",
+   "name": "tv-step"
+  },
+  "hotspot_share": {
+   "line": "hotspot-share-step ::= \"{\\\"tool\\\":\\\"hotspot_share\\\",\\\"params\\\":{\" \"\\\"device\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "hotspot-share-step"
+  },
+  "focus": {
+   "line": "focus-step ::= \"{\\\"tool\\\":\\\"focus\\\",\\\"params\\\":{\" \"\\\"on\\\":\" bool \"}}\"",
+   "name": "focus-step"
+  },
+  "open_url": {
+   "line": "open-url-step ::= \"{\\\"tool\\\":\\\"open_url\\\",\\\"params\\\":{\" \"\\\"url\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "open-url-step"
+  },
+  "fan": {
+   "line": "fan-step ::= \"{\\\"tool\\\":\\\"fan\\\",\\\"params\\\":{\" \"\\\"speed\\\":\" ( \"\\\"off\\\"\" | \"\\\"low\\\"\" | \"\\\"medium\\\"\" | \"\\\"high\\\"\" ) \"}}\"",
+   "name": "fan-step"
+  },
+  "translate_screen": {
+   "line": "translate-screen-step ::= \"{\\\"tool\\\":\\\"translate_screen\\\",\\\"params\\\":{\" \"\\\"language\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "translate-screen-step"
+  },
+  "ev_charge": {
+   "line": "ev-charge-step ::= \"{\\\"tool\\\":\\\"ev_charge\\\",\\\"params\\\":{\" \"\\\"percent\\\":\" digits \"}}\"",
+   "name": "ev-charge-step"
+  },
+  "thermostat": {
+   "line": "thermostat-step ::= \"{\\\"tool\\\":\\\"thermostat\\\",\\\"params\\\":{\" \"\\\"degrees\\\":\" digits \"}}\"",
+   "name": "thermostat-step"
+  },
+  "doorbell": {
+   "line": "doorbell-step ::= \"{\\\"tool\\\":\\\"doorbell\\\",\\\"params\\\":{\" \"\\\"action\\\":\" ( \"\\\"show\\\"\" | \"\\\"answer\\\"\" ) \"}}\"",
+   "name": "doorbell-step"
+  },
+  "app_info": {
+   "line": "app-info-step ::= \"{\\\"tool\\\":\\\"app_info\\\",\\\"params\\\":{\" \"\\\"app\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "app-info-step"
+  },
+  "settings_panel": {
+   "line": "settings-panel-step ::= \"{\\\"tool\\\":\\\"settings_panel\\\",\\\"params\\\":{\" \"\\\"panel\\\":\" ( \"\\\"wifi\\\"\" | \"\\\"bluetooth\\\"\" | \"\\\"nfc\\\"\" | \"\\\"airplane\\\"\" | \"\\\"mobile_data\\\"\" | \"\\\"hotspot\\\"\" | \"\\\"location\\\"\" | \"\\\"display\\\"\" | \"\\\"sound\\\"\" | \"\\\"battery\\\"\" | \"\\\"storage\\\"\" | \"\\\"apps\\\"\" | \"\\\"notifications\\\"\" | \"\\\"security\\\"\" | \"\\\"accessibility\\\"\" | \"\\\"date\\\"\" | \"\\\"vpn\\\"\" ) \"}}\"",
+   "name": "settings-panel-step"
+  },
+  "reply": {
+   "line": "reply-step ::= \"{\\\"tool\\\":\\\"reply\\\",\\\"params\\\":{\" \"\\\"to\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"text\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "reply-step"
+  },
+  "speaker_group": {
+   "line": "speaker-group-step ::= \"{\\\"tool\\\":\\\"speaker_group\\\",\\\"params\\\":{\" \"\\\"group\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "speaker-group-step"
+  },
+  "pool": {
+   "line": "pool-step ::= \"{\\\"tool\\\":\\\"pool\\\",\\\"params\\\":{\" \"\\\"degrees\\\":\" digits \"}}\"",
+   "name": "pool-step"
+  },
+  "calendar_open": {
+   "line": "calendar-open-step ::= \"{\\\"tool\\\":\\\"calendar_open\\\",\\\"params\\\":{\" \"\\\"day\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "calendar-open-step"
+  },
+  "uno_style": {
+   "line": "uno-style-step ::= \"{\\\"tool\\\":\\\"uno_style\\\",\\\"params\\\":{\" \"\\\"level\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "uno-style-step"
+  },
+  "expense": {
+   "line": "expense-step ::= \"{\\\"tool\\\":\\\"expense\\\",\\\"params\\\":{\" \"\\\"amount\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"what\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "expense-step"
+  },
+  "water": {
+   "line": "water-step ::= \"{\\\"tool\\\":\\\"water\\\",\\\"params\\\":{\" \"\\\"glasses\\\":\" digits \"}}\"",
+   "name": "water-step"
+  },
+  "volume": {
+   "line": "volume-step ::= \"{\\\"tool\\\":\\\"volume\\\",\\\"params\\\":{\" \"\\\"level\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "volume-step"
+  },
+  "web_search": {
+   "line": "web-search-step ::= \"{\\\"tool\\\":\\\"web_search\\\",\\\"params\\\":{\" \"\\\"query\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "web-search-step"
+  },
+  "directions": {
+   "line": "directions-step ::= \"{\\\"tool\\\":\\\"directions\\\",\\\"params\\\":{\" \"\\\"place\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "directions-step"
+  },
+  "plug": {
+   "line": "plug-step ::= \"{\\\"tool\\\":\\\"plug\\\",\\\"params\\\":{\" \"\\\"name\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"on\\\":\" bool \"}}\"",
+   "name": "plug-step"
+  },
+  "door_lock": {
+   "line": "door-lock-step ::= \"{\\\"tool\\\":\\\"door_lock\\\",\\\"params\\\":{\" \"\\\"locked\\\":\" bool \"}}\"",
+   "name": "door-lock-step"
+  },
+  "device": {
+   "line": "device-step ::= \"{\\\"tool\\\":\\\"device\\\",\\\"params\\\":{\" \"\\\"action\\\":\" ( \"\\\"screenshot\\\"\" | \"\\\"lock\\\"\" | \"\\\"notifications\\\"\" | \"\\\"quick_settings\\\"\" | \"\\\"recents\\\"\" ) \"}}\"",
+   "name": "device-step"
+  },
+  "meter_reading": {
+   "line": "meter-reading-step ::= \"{\\\"tool\\\":\\\"meter_reading\\\",\\\"params\\\":{\" \"\\\"reading\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "meter-reading-step"
+  },
+  "note": {
+   "line": "note-step ::= \"{\\\"tool\\\":\\\"note\\\",\\\"params\\\":{\" \"\\\"text\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "note-step"
+  },
+  "calendar_event": {
+   "line": "calendar-event-step ::= \"{\\\"tool\\\":\\\"calendar_event\\\",\\\"params\\\":{\" \"\\\"title\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"start\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"length\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "calendar-event-step"
+  },
+  "checklist_add": {
+   "line": "checklist-add-step ::= \"{\\\"tool\\\":\\\"checklist_add\\\",\\\"params\\\":{\" \"\\\"item\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "checklist-add-step"
+  },
+  "scan": {
+   "line": "scan-step ::= \"{\\\"tool\\\":\\\"scan\\\",\\\"params\\\":{\" \"\\\"name\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "scan-step"
+  },
+  "scale": {
+   "line": "scale-step ::= \"{\\\"tool\\\":\\\"scale\\\",\\\"params\\\":{\" \"\\\"kilograms\\\":\" digits \"}}\"",
+   "name": "scale-step"
+  },
+  "media": {
+   "line": "media-step ::= \"{\\\"tool\\\":\\\"media\\\",\\\"params\\\":{\" \"\\\"action\\\":\" ( \"\\\"play\\\"\" | \"\\\"pause\\\"\" | \"\\\"next\\\"\" | \"\\\"previous\\\"\" ) \"}}\"",
+   "name": "media-step"
+  },
+  "garage_door": {
+   "line": "garage-door-step ::= \"{\\\"tool\\\":\\\"garage_door\\\",\\\"params\\\":{\" \"\\\"action\\\":\" ( \"\\\"open\\\"\" | \"\\\"close\\\"\" ) \"}}\"",
+   "name": "garage-door-step"
+  },
+  "timer": {
+   "line": "timer-step ::= \"{\\\"tool\\\":\\\"timer\\\",\\\"params\\\":{\" \"\\\"length\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"label\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "timer-step"
+  },
+  "vacuum": {
+   "line": "vacuum-step ::= \"{\\\"tool\\\":\\\"vacuum\\\",\\\"params\\\":{\" \"\\\"action\\\":\" ( \"\\\"start\\\"\" | \"\\\"stop\\\"\" | \"\\\"dock\\\"\" ) \"}}\"",
+   "name": "vacuum-step"
+  },
+  "car": {
+   "line": "car-step ::= \"{\\\"tool\\\":\\\"car\\\",\\\"params\\\":{\" \"\\\"action\\\":\" ( \"\\\"lock\\\"\" | \"\\\"unlock\\\"\" | \"\\\"warm\\\"\" | \"\\\"honk\\\"\" ) \"}}\"",
+   "name": "car-step"
+  },
+  "alarms_show": {
+   "line": "alarms-show-step ::= \"{\\\"tool\\\":\\\"alarms_show\\\",\\\"params\\\":{\" \"}}\"",
+   "name": "alarms-show-step"
+  },
+  "alarm": {
+   "line": "alarm-step ::= \"{\\\"tool\\\":\\\"alarm\\\",\\\"params\\\":{\" \"\\\"when\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "alarm-step"
+  },
+  "open_app": {
+   "line": "open-app-step ::= \"{\\\"tool\\\":\\\"open_app\\\",\\\"params\\\":{\" \"\\\"app\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "open-app-step"
+  },
+  "camera": {
+   "line": "camera-step ::= \"{\\\"tool\\\":\\\"camera\\\",\\\"params\\\":{\" \"\\\"mode\\\":\" ( \"\\\"photo\\\"\" | \"\\\"selfie\\\"\" | \"\\\"video\\\"\" ) \"}}\"",
+   "name": "camera-step"
+  },
+  "sprinkler": {
+   "line": "sprinkler-step ::= \"{\\\"tool\\\":\\\"sprinkler\\\",\\\"params\\\":{\" \"\\\"minutes\\\":\" digits \"}}\"",
+   "name": "sprinkler-step"
+  },
+  "email": {
+   "line": "email-step ::= \"{\\\"tool\\\":\\\"email\\\",\\\"params\\\":{\" \"\\\"to\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"subject\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"body\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "email-step"
+  },
+  "ringer": {
+   "line": "ringer-step ::= \"{\\\"tool\\\":\\\"ringer\\\",\\\"params\\\":{\" \"\\\"mode\\\":\" ( \"\\\"ring\\\"\" | \"\\\"vibrate\\\"\" | \"\\\"silent\\\"\" ) \"}}\"",
+   "name": "ringer-step"
+  },
+  "lights": {
+   "line": "lights-step ::= \"{\\\"tool\\\":\\\"lights\\\",\\\"params\\\":{\" \"\\\"room\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"on\\\":\" bool \"}}\"",
+   "name": "lights-step"
+  },
+  "dial": {
+   "line": "dial-step ::= \"{\\\"tool\\\":\\\"dial\\\",\\\"params\\\":{\" \"\\\"number\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "dial-step"
+  },
+  "blinds": {
+   "line": "blinds-step ::= \"{\\\"tool\\\":\\\"blinds\\\",\\\"params\\\":{\" \"\\\"room\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"position\\\":\" ( \"\\\"up\\\"\" | \"\\\"down\\\"\" | \"\\\"half\\\"\" ) \"}}\"",
+   "name": "blinds-step"
+  },
+  "reminder": {
+   "line": "reminder-step ::= \"{\\\"tool\\\":\\\"reminder\\\",\\\"params\\\":{\" \"\\\"what\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"when\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "reminder-step"
+  },
+  "oven": {
+   "line": "oven-step ::= \"{\\\"tool\\\":\\\"oven\\\",\\\"params\\\":{\" \"\\\"degrees\\\":\" digits \"}}\"",
+   "name": "oven-step"
+  },
+  "ticket": {
+   "line": "ticket-step ::= \"{\\\"tool\\\":\\\"ticket\\\",\\\"params\\\":{\" \"\\\"name\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "ticket-step"
+  },
+  "torch": {
+   "line": "torch-step ::= \"{\\\"tool\\\":\\\"torch\\\",\\\"params\\\":{\" \"\\\"on\\\":\" bool \"}}\"",
+   "name": "torch-step"
+  },
+  "message": {
+   "line": "message-step ::= \"{\\\"tool\\\":\\\"message\\\",\\\"params\\\":{\" \"\\\"number\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"text\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "message-step"
+  },
+  "aquarium": {
+   "line": "aquarium-step ::= \"{\\\"tool\\\":\\\"aquarium\\\",\\\"params\\\":{\" \"\\\"action\\\":\" ( \"\\\"feed\\\"\" | \"\\\"light_on\\\"\" | \"\\\"light_off\\\"\" ) \"}}\"",
+   "name": "aquarium-step"
+  },
+  "bin_day": {
+   "line": "bin-day-step ::= \"{\\\"tool\\\":\\\"bin_day\\\",\\\"params\\\":{\" \"\\\"bin\\\":\" ( \"\\\"general\\\"\" | \"\\\"recycling\\\"\" | \"\\\"garden\\\"\" ) \"}}\"",
+   "name": "bin-day-step"
+  },
+  "print": {
+   "line": "print-step ::= \"{\\\"tool\\\":\\\"print\\\",\\\"params\\\":{\" \"\\\"document\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "print-step"
+  },
+  "air_purifier": {
+   "line": "air-purifier-step ::= \"{\\\"tool\\\":\\\"air_purifier\\\",\\\"params\\\":{\" \"\\\"mode\\\":\" ( \"\\\"off\\\"\" | \"\\\"auto\\\"\" | \"\\\"sleep\\\"\" | \"\\\"turbo\\\"\" ) \"}}\"",
+   "name": "air-purifier-step"
+  },
+  "brightness": {
+   "line": "brightness-step ::= \"{\\\"tool\\\":\\\"brightness\\\",\\\"params\\\":{\" \"\\\"level\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "brightness-step"
+  },
+  "timer_cancel": {
+   "line": "timer-cancel-step ::= \"{\\\"tool\\\":\\\"timer_cancel\\\",\\\"params\\\":{\" \"}}\"",
+   "name": "timer-cancel-step"
+  },
+  "workout": {
+   "line": "workout-step ::= \"{\\\"tool\\\":\\\"workout\\\",\\\"params\\\":{\" \"\\\"kind\\\":\" ( \"\\\"run\\\"\" | \"\\\"walk\\\"\" | \"\\\"ride\\\"\" | \"\\\"swim\\\"\" ) \"}}\"",
+   "name": "workout-step"
+  },
+  "contact_add": {
+   "line": "contact-add-step ::= \"{\\\"tool\\\":\\\"contact_add\\\",\\\"params\\\":{\" \"\\\"name\\\":\" \"\\\"\" text \"\\\"\" \",\" \"\\\"number\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "contact-add-step"
+  },
+  "coffee": {
+   "line": "coffee-step ::= \"{\\\"tool\\\":\\\"coffee\\\",\\\"params\\\":{\" \"\\\"size\\\":\" ( \"\\\"small\\\"\" | \"\\\"large\\\"\" ) \"}}\"",
+   "name": "coffee-step"
+  },
+  "uno_settings": {
+   "line": "uno-settings-step ::= \"{\\\"tool\\\":\\\"uno_settings\\\",\\\"params\\\":{\" \"\\\"page\\\":\" \"\\\"\" text \"\\\"\" \"}}\"",
+   "name": "uno-settings-step"
+  },
+  "pet_door": {
+   "line": "pet-door-step ::= \"{\\\"tool\\\":\\\"pet_door\\\",\\\"params\\\":{\" \"\\\"locked\\\":\" bool \"}}\"",
+   "name": "pet-door-step"
+  },
+  "stopwatch": {
+   "line": "stopwatch-step ::= \"{\\\"tool\\\":\\\"stopwatch\\\",\\\"params\\\":{\" \"\\\"action\\\":\" ( \"\\\"start\\\"\" | \"\\\"stop\\\"\" | \"\\\"reset\\\"\" ) \"}}\"",
+   "name": "stopwatch-step"
+  }
+ },
+ "grammarBefore": [
+  "root ::= plan | clarify | refuse | search | look",
+  "plan ::= \"{\\\"steps\\\":[\" step (\",\" step)? (\",\" step)? (\",\" step)? (\",\" step)? \"]}\""
+ ],
+ "systemTail": "\n<|im_end|>\n"
+}
