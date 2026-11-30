@@ -43,7 +43,7 @@ def check(config, args):
                 if p.total_memory < 20 * 2**30:
                     print("    under 20 GB: lower batch_tokens in the config (see README, 'If it runs out of memory').")
             if not torch.cuda.is_bf16_supported():
-                problems.append("This GPU does not support bf16. Train with --device cuda anyway only after reading README 'If the loss is not a number'.")
+                print("    no bf16 on this GPU: training falls back to fp16 with a gradient scaler (see README, 'If the loss is not a number').")
         else:
             print("  no CUDA GPU: training will run, slowly (README has the measured Apple Silicon speed for the 2B).")
     except ImportError:
@@ -252,19 +252,25 @@ class Server:
         if lora:
             cmd += ["--lora", lora]
         self.port = port
-        self.log = open(model + ".server.log", "w")
+        # The log goes beside the release folder, not inside it: the folder is sent back as it is.
+        name = "verify-" + os.path.basename(model) + ("-adapter" if lora else "") + ".log"
+        self.log = open(os.path.join(os.path.dirname(model), "..", name), "w")
         self.proc = subprocess.Popen(cmd, stdout=self.log, stderr=subprocess.STDOUT)
 
     def __enter__(self):
-        for _ in range(300):
-            if self.proc.poll() is not None:
-                raise SystemExit(f"llama-server stopped; see {self.log.name}")
-            try:
-                if b"ok" in urllib.request.urlopen(f"http://127.0.0.1:{self.port}/health", timeout=2).read():
-                    return self
-            except Exception:  # noqa: BLE001
-                time.sleep(1)
-        raise SystemExit("llama-server did not come up in five minutes")
+        try:
+            for _ in range(300):
+                if self.proc.poll() is not None:
+                    raise SystemExit(f"llama-server stopped; see {self.log.name}")
+                try:
+                    if b"ok" in urllib.request.urlopen(f"http://127.0.0.1:{self.port}/health", timeout=2).read():
+                        return self
+                except Exception:  # noqa: BLE001
+                    time.sleep(1)
+            raise SystemExit("llama-server did not come up in five minutes")
+        except BaseException:
+            self.__exit__(None, None, None)
+            raise
 
     def __exit__(self, *exc):
         self.proc.terminate()

@@ -22,7 +22,12 @@ def device_and_dtype(torch, want=None):
         device = "mps"
     else:
         device = "cpu"
-    dtype = torch.bfloat16 if device == "cuda" else torch.float16 if device == "mps" else torch.float32
+    if device == "cuda":
+        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        if dtype == torch.float16:
+            print("this GPU has no bf16: training in fp16 with a gradient scaler (README, 'If the loss is not a number': --lr 5e-5 if the loss is not finite)", flush=True)
+    else:
+        dtype = torch.float16 if device == "mps" else torch.float32
     return device, dtype
 
 
@@ -179,16 +184,19 @@ def run(config, args):
     params = [p for p in peft_model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=args.lr or config["learning_rate"], weight_decay=0.0)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warmup) * (0.5 * (1 + math.cos(math.pi * min(1.0, max(0, s - warmup) / max(1, total - warmup))))))
+    scaler = torch.amp.GradScaler("cuda", enabled=device == "cuda" and dtype == torch.float16)
     opt_path = os.path.join(out, "optimizer.pt")
     if state["update"] and os.path.exists(opt_path):
         saved = torch.load(opt_path, map_location="cpu")
         opt.load_state_dict(saved["optimizer"])
         sched.load_state_dict(saved["scheduler"])
+        if "scaler" in saved:
+            scaler.load_state_dict(saved["scaler"])
     print(f"{epochs} epochs, {per_epoch} updates each ({total} in all), {batch_tokens} tokens a batch x {accum}, warmup {warmup}", flush=True)
 
     eval_every = 10**9 if args.smoke else (args.eval_every or config["eval_every_updates"])  # a smoke run scores once, at the end
-    eval_rows = dev_rows if args.smoke else dev_rows[:: max(1, len(dev_rows) // config["eval_rows"])]
-    loss_state, use_amp = {}, device == "cuda"
+    eval_rows = dev_rows if args.smoke else dev_rows[:: max(1, len(dev_rows) // (args.eval_rows or config["eval_rows"]))]
+    loss_state, amp_dtype = {}, dtype if device == "cuda" else torch.bfloat16
 
     def save(to):
         peft_model.save_pretrained(to)
@@ -215,15 +223,17 @@ def run(config, args):
             if b // accum < done_in_epoch:
                 continue  # resumed part-way through this epoch
             ids, labels, mask = collate(torch, [train[i] for i in index], pad_id, device)
-            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
+            with torch.autocast("cuda", dtype=amp_dtype, enabled=device == "cuda"):
                 loss = reply_loss(torch, peft_model, ids, labels, mask, loss_state)
             if not torch.isfinite(loss):
                 raise SystemExit(f"the loss is {float(loss)} at update {state['update']}. Lower the learning rate, or use bf16/fp32 instead of fp16.")
-            (loss / accum).backward()
+            scaler.scale(loss / accum).backward()
             window.append(float(loss.detach()))
             if (b + 1) % accum == 0 or b + 1 == len(plan):
+                scaler.unscale_(opt)
                 torch.nn.utils.clip_grad_norm_(params, 1.0)
-                opt.step()
+                scaler.step(opt)
+                scaler.update()
                 sched.step()
                 opt.zero_grad(set_to_none=True)
                 state["update"] += 1
@@ -236,12 +246,12 @@ def run(config, args):
                     evaluate()
                 if state["update"] % args.save_every == 0:
                     save(out)
-                    torch.save({"optimizer": opt.state_dict(), "scheduler": sched.state_dict()}, opt_path)
+                    torch.save({"optimizer": opt.state_dict(), "scheduler": sched.state_dict(), "scaler": scaler.state_dict()}, opt_path)
             if device == "mps":
                 torch.mps.synchronize()
         state["epoch"] = epoch + 1
         save(out)
-        torch.save({"optimizer": opt.state_dict(), "scheduler": sched.state_dict()}, opt_path)
+        torch.save({"optimizer": opt.state_dict(), "scheduler": sched.state_dict(), "scaler": scaler.state_dict()}, opt_path)
     evaluate()
     save(out)
     json.dump({"config": config, "loaded_as": loaded_as, "device": device, "dtype": str(dtype), "rows": len(train), "updates": state["update"],

@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--grad-accum", type=int, default=0)
     ap.add_argument("--max-len", type=int, default=0)
     ap.add_argument("--eval-every", type=int, default=0)
+    ap.add_argument("--eval-rows", type=int, default=0)
     ap.add_argument("--save-every", type=int, default=100)
     ap.add_argument("--log-every", type=int, default=20)
     ap.add_argument("--force", action="store_true", help="download: fetch again")
